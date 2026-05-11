@@ -17,38 +17,31 @@ interface Props {
 
 export default function ChiSiamoSection({ compact = false }: Props) {
   return (
-    <section id="chi-siamo" className="py-20 bg-muted/40">
+    <section id="chi-siamo" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Visual */}
-          <div className="order-2 lg:order-1">
-            <div className="relative">
-              <div className="aspect-video rounded-2xl bg-gradient-to-br from-primary/15 to-accent/10 border border-primary/10 flex items-center justify-center p-8">
-                <div className="space-y-3 w-full max-w-xs">
-                  {["Innovazione", "Qualità", "Efficienza"].map((word, i) => (
-                    <div
-                      key={word}
-                      className="h-12 rounded-xl bg-white/80 border border-border flex items-center px-4"
-                      style={{ marginLeft: `${i * 16}px` }}
-                    >
-                      <span className="font-semibold text-primary">{word}</span>
-                    </div>
-                  ))}
-                </div>
+          {/* Visual — valori dalla seconda inserzione */}
+          <div className="order-1 lg:order-2 flex flex-col justify-center gap-8">
+            {[
+              { titolo: "Innovazione", descrizione: "Adottare costantemente gli ultimi progressi nella tecnologia CAD/CAM", icona: "/icona-innovazione.png" },
+              { titolo: "Qualità", descrizione: "Fornire precisione e durata in ogni restauro", icona: "/icona-qualita.png" },
+              { titolo: "Efficienza", descrizione: "Ottimizzazione dei tempi senza compromettere la qualità", icona: "/icona-efficienza.png" },
+            ].map(({ titolo, descrizione, icona }) => (
+              <div key={titolo} className="flex flex-col gap-1.5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={icona} alt={titolo} className="w-10 h-10 mb-1 object-contain" />
+                <span className="text-base font-bold uppercase tracking-wide" style={{ color: "#00d2ff" }}>
+                  {titolo}
+                </span>
+                <span className="text-muted-foreground text-sm leading-snug">{descrizione}</span>
               </div>
-              {/* Floating card */}
-              <div className="absolute -bottom-4 -right-4 bg-white rounded-xl shadow-lg border border-border p-4">
-                <div className="text-2xl font-bold text-primary">2020</div>
-                <div className="text-xs text-muted-foreground">Anno di fondazione</div>
-              </div>
-            </div>
+            ))}
           </div>
 
           {/* Text */}
-          <div className="order-1 lg:order-2 space-y-6">
+          <div className="order-2 lg:order-1 space-y-6">
             <div>
-              <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">Chi siamo</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4 uppercase" style={{ color: "#004f76" }}>
                 Il partner tecnologico per il tuo studio dentistico
               </h2>
               <p className="text-muted-foreground leading-relaxed">
@@ -62,7 +55,7 @@ export default function ChiSiamoSection({ compact = false }: Props) {
             <ul className="space-y-3">
               {punti.map((punto) => (
                 <li key={punto} className="flex items-start gap-3 text-sm text-muted-foreground">
-                  <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" style={{ color: "#00d2ff" }} />
                   <span>{punto}</span>
                 </li>
               ))}

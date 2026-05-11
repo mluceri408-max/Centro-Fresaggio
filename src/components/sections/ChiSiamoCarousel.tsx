@@ -1,25 +1,91 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
 
-type Slide = {
+type SlideDefault = {
+  layout: "default";
   titolo: string;
   paragrafi: string[];
 };
 
+type SlideChecklist = {
+  layout: "checklist";
+  titolo: string;
+  paragrafo: string;
+  punti: string[];
+  valori: { titolo: string; descrizione: string; icona: string }[];
+};
+
+type SlidePromo = {
+  layout: "promo";
+  titolo: string;
+  descrizione: string;
+  punti: string[];
+  cta: string;
+};
+
+type Slide = SlideDefault | SlideChecklist | SlidePromo;
+
 const slides: Slide[] = [
   {
+    layout: "default",
     titolo: "Affidati a chi fa della qualità una professione",
     paragrafi: [
       "Supportiamo laboratori odontotecnici con un team di più di 10 persone, esperto in fresaggio digitale e project management. Ogni progetto è seguito in ogni dettaglio, dalla consulenza iniziale fino alla consegna, con soluzioni su misura anche per i casi più complessi.",
       "Tecnologia all'avanguardia, formazione continua e attenzione alla qualità sono la nostra garanzia per risultati rapidi, precisi e affidabili. Affidati a un partner che unisce competenza, trasparenza e supporto costante.",
     ],
   },
+  {
+    layout: "checklist",
+    titolo: "Il partner tecnologico per il tuo studio dentistico",
+    paragrafo:
+      "Fondato nel 2020, GIS Centro Fresaggio è cresciuto rapidamente diventando un punto di riferimento nel settore della produzione dentale digitale. Il nostro obiettivo è colmare il divario tra l'artigianato tradizionale e i progressi digitali moderni, offrendo restauri con precisione e durata senza precedenti grazie a tecnologia CAD/CAM e stampa 3D.",
+    punti: [
+      "Fresatura CAD/CAM con macchine di ultima generazione",
+      "Stampa 3D per guide chirurgiche, modelli e provvisori",
+      "Scanner intraorali e da banco per workflow digitale completo",
+      "Forni di sintetizzazione per massima resistenza dei materiali",
+      "Materiali certificati CE con tracciabilità completa",
+      "Formazione continua per tecnici e professionisti del settore",
+    ],
+    valori: [
+      {
+        titolo: "Innovazione",
+        descrizione: "adottare costantemente gli ultimi progressi nella tecnologia CAD/CAM",
+        icona: "/icona-innovazione.png",
+      },
+      {
+        titolo: "Qualità",
+        descrizione: "fornire precisione e durata in ogni restauro",
+        icona: "/icona-qualita.png",
+      },
+      {
+        titolo: "Efficienza",
+        descrizione: "ottimizzazione dei tempi senza compromettere la qualità",
+        icona: "/icona-efficienza.png",
+      },
+    ],
+  },
+  {
+    layout: "promo",
+    titolo: "Offerte esclusive per i tuoi ordini",
+    descrizione:
+      "Promozioni riservate ai professionisti del settore. Risparmia sui servizi più richiesti e ottimizza il budget del tuo laboratorio.",
+    punti: [
+      "Sconto 15% sugli ordini superiori a 10 pezzi",
+      "Bundle vantaggioso per fresatura zirconia + verniciatura",
+      "Offerta stagionale su corone e protesi in PMMA",
+      "Tariffe dedicate per collaborazioni continuative",
+    ],
+    cta: "Richiedi listino",
+  },
 ];
 
 export default function ChiSiamoCarousel() {
   const [current, setCurrent] = useState(0);
+  const [hoveredCatalog, setHoveredCatalog] = useState(false);
+  const [hoveredListino, setHoveredListino] = useState(false);
 
   const prev = () => setCurrent((c) => (c - 1 + slides.length) % slides.length);
   const next = () => setCurrent((c) => (c + 1) % slides.length);
@@ -67,55 +133,175 @@ export default function ChiSiamoCarousel() {
 
       {/* Slide content */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-14 sm:px-20 pt-24 pb-14">
-        <div className="grid lg:grid-cols-[3fr_2fr] gap-8 items-stretch">
 
-          {/* Left: content box con pellicola trasparente */}
-          <div className="relative rounded-2xl overflow-hidden p-8 lg:p-10 flex flex-col gap-6">
-            {/* Box background: pellicola trasparente */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/Pellicola%20trasparente.png"
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover"
-              style={{ opacity: 0.32 }}
-            />
+        {slide.layout === "default" && (
+          <div className="grid lg:grid-cols-[3fr_2fr] gap-8 items-stretch">
 
-            <div className="relative z-10 space-y-5">
-              {/* Heading */}
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight uppercase">
-                {slide.titolo}
-              </h2>
-
-              {/* Paragraphs */}
-              <div className="space-y-3">
-                {slide.paragrafi.map((p, i) => (
-                  <p key={i} className="text-white/80 text-sm leading-relaxed">
-                    {p}
-                  </p>
-                ))}
+            {/* Left: content box con pellicola trasparente */}
+            <div className="relative rounded-2xl overflow-hidden p-8 lg:p-10 flex flex-col gap-6">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/Pellicola%20trasparente.png"
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover"
+                style={{ opacity: 0.32 }}
+              />
+              <div className="relative z-10 space-y-5">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight uppercase">
+                  {slide.titolo}
+                </h2>
+                <div className="space-y-3">
+                  {slide.paragrafi.map((p, i) => (
+                    <p key={i} className="text-white/80 text-sm leading-relaxed">{p}</p>
+                  ))}
+                </div>
+              </div>
+              <div className="relative z-10 w-fit">
+                <div
+                  className="absolute inset-0 rounded-full pointer-events-none transition-all duration-300"
+                  style={{
+                    padding: "2px",
+                    background: hoveredCatalog
+                      ? "linear-gradient(to bottom right, #ea6830, #c94022)"
+                      : "#00d2ff",
+                    WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                    WebkitMaskComposite: "xor",
+                    maskComposite: "exclude",
+                  }}
+                />
+                <button
+                  onMouseEnter={() => setHoveredCatalog(true)}
+                  onMouseLeave={() => setHoveredCatalog(false)}
+                  className="text-white/90 transition-colors duration-300 text-xs font-bold tracking-widest uppercase px-6 py-2.5 rounded-full bg-transparent"
+                >
+                  Scarica il nostro catalogo
+                </button>
               </div>
             </div>
 
-            {/* CTA button */}
-            <div className="relative z-10">
-              <button className="border text-white/90 hover:bg-white/10 transition-colors text-xs font-bold tracking-widest uppercase px-6 py-2.5 rounded-full" style={{ borderColor: "#00d2ff" }}>
-                Scarica il nostro catalogo
-              </button>
+            {/* Right: photo */}
+            <div className="hidden lg:block relative rounded-2xl overflow-hidden min-h-[16rem]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/foto-banner1.png"
+                alt="GIS Centro Fresaggio — qualità professionale"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
             </div>
-          </div>
 
-          {/* Right: photo */}
-          <div className="hidden lg:block relative rounded-2xl overflow-hidden min-h-[16rem]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/foto-banner1.png"
-              alt="GIS Centro Fresaggio — qualità professionale"
-              className="absolute inset-0 w-full h-full object-cover"
-            />
           </div>
+        )}
 
-        </div>
+        {slide.layout === "checklist" && (
+          <div className="grid lg:grid-cols-[3fr_2fr] gap-8 items-stretch">
+
+            {/* Left: content box con pellicola trasparente */}
+            <div className="relative rounded-2xl overflow-hidden p-8 lg:p-10 flex flex-col gap-5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/Pellicola%20trasparente.png"
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover"
+                style={{ opacity: 0.32 }}
+              />
+              <div className="relative z-10 space-y-4">
+                <h2 className="text-2xl sm:text-2xl lg:text-3xl font-bold text-white leading-tight uppercase">
+                  Il partner tecnologico per<br />il tuo studio dentistico
+                </h2>
+                <p className="text-white/80 text-sm leading-relaxed">{slide.paragrafo}</p>
+                <ul className="space-y-2 pt-1">
+                  {slide.punti.map((punto, i) => (
+                    <li key={i} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#00d2ff" }} />
+                      <span className="text-white/85 text-sm leading-snug">{punto}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Right: valori */}
+            <div className="hidden lg:flex flex-col justify-center gap-7 pl-4">
+              {slide.valori.map(({ titolo, descrizione, icona }, i) => (
+                <div key={i} className="flex flex-col gap-1.5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={icona} alt={titolo} className="w-8 h-8 mb-1 object-contain" />
+                  <span className="text-base font-bold uppercase tracking-wide" style={{ color: "#00d2ff" }}>
+                    {titolo}
+                  </span>
+                  <span className="text-white/75 text-sm leading-snug">{descrizione}</span>
+                </div>
+              ))}
+            </div>
+
+          </div>
+        )}
+
+        {slide.layout === "promo" && (
+          <div className="grid lg:grid-cols-[3fr_2fr] gap-8 items-stretch">
+
+            {/* Left: content box con pellicola trasparente */}
+            <div className="relative rounded-2xl overflow-hidden p-8 lg:p-10 flex flex-col gap-6">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/Pellicola%20trasparente.png"
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover"
+                style={{ opacity: 0.32 }}
+              />
+              <div className="relative z-10 space-y-4">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight uppercase">
+                  {slide.titolo}
+                </h2>
+                <p className="text-white/80 text-sm leading-relaxed">{slide.descrizione}</p>
+                <ul className="space-y-2 pt-1">
+                  {slide.punti.map((punto, i) => (
+                    <li key={i} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#00d2ff" }} />
+                      <span className="text-white/85 text-sm leading-snug">{punto}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="relative z-10 w-fit">
+                <div
+                  className="absolute inset-0 rounded-full pointer-events-none transition-all duration-300"
+                  style={{
+                    padding: "2px",
+                    background: hoveredListino
+                      ? "linear-gradient(to bottom right, #ea6830, #c94022)"
+                      : "#00d2ff",
+                    WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                    WebkitMaskComposite: "xor",
+                    maskComposite: "exclude",
+                  }}
+                />
+                <button
+                  onMouseEnter={() => setHoveredListino(true)}
+                  onMouseLeave={() => setHoveredListino(false)}
+                  className="text-white/90 transition-colors duration-300 text-xs font-bold tracking-widest uppercase px-6 py-2.5 rounded-full bg-transparent"
+                >
+                  {slide.cta}
+                </button>
+              </div>
+            </div>
+
+            {/* Right: promo image */}
+            <div className="hidden lg:block relative rounded-2xl overflow-hidden min-h-[16rem]" style={{ backgroundColor: "#0d2a4a" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/Prova2.jpg"
+                alt="Zirconia — Sconto del 50%"
+                className="absolute inset-0 w-full h-full object-contain"
+              />
+            </div>
+
+          </div>
+        )}
+
       </div>
 
       {/* Dot indicators */}

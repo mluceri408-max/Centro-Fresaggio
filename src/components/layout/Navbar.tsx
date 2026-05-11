@@ -49,7 +49,7 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               href="/login"
-              className="hidden sm:inline-flex items-center bg-foreground text-background text-xs font-bold tracking-widest uppercase px-6 py-2.5 rounded-full hover:bg-foreground/85 transition-colors"
+              className="hidden sm:inline-flex items-center bg-foreground text-background text-xs font-bold tracking-widest uppercase px-6 py-2.5 rounded-full transition-all duration-300 hover:bg-gradient-to-br hover:from-[#ea6830] hover:to-[#c94022] hover:text-white"
             >
               STORE
             </Link>
@@ -85,7 +85,7 @@ export default function Navbar() {
               <Link
                 href="/login"
                 onClick={() => setMenuOpen(false)}
-                className="block w-full text-center bg-foreground text-background text-xs font-bold tracking-widest uppercase px-6 py-2.5 rounded-full"
+                className="block w-full text-center bg-foreground text-background text-xs font-bold tracking-widest uppercase px-6 py-2.5 rounded-full transition-all duration-300 hover:bg-gradient-to-br hover:from-[#ea6830] hover:to-[#c94022] hover:text-white"
               >
                 STORE
               </Link>

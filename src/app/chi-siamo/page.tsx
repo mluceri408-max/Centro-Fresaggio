@@ -4,7 +4,6 @@ import Footer from "@/components/layout/Footer";
 import ChiSiamoSection from "@/components/sections/ChiSiamoSection";
 import ProcessoSection from "@/components/sections/ProcessoSection";
 import CtaBannerSection from "@/components/sections/CtaBannerSection";
-import { Badge } from "@/components/ui/badge";
 import { Cpu, Printer, ScanLine, Layers, Zap, GraduationCap, FlaskConical } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -13,33 +12,6 @@ export const metadata: Metadata = {
     "GIS Centro Fresaggio, fondato nel 2020 a Lecce, è il centro di produzione dentale digitale specializzato in fresatura CAD/CAM, stampa 3D e restauri di precisione. Scopri la nostra missione.",
 };
 
-const valori = [
-  {
-    titolo: "Innovazione",
-    descrizione:
-      "Adottiamo costantemente gli ultimi progressi nella tecnologia CAD/CAM, investendo in soluzioni digitali che ridefiniscono gli standard del settore dentale.",
-  },
-  {
-    titolo: "Qualità",
-    descrizione:
-      "Ogni restauro è il risultato di un processo rigoroso: materiali certificati CE, macchinari di precisione e controllo qualità finale su ogni manufatto.",
-  },
-  {
-    titolo: "Efficienza",
-    descrizione:
-      "Ottimizziamo ogni fase del workflow digitale per garantire tempi di produzione rapidi senza mai compromettere la qualità del risultato finale.",
-  },
-  {
-    titolo: "Collaborazione",
-    descrizione:
-      "Formiamo e supportiamo sia il nostro team interno sia i professionisti esterni, offrendo programmi di aggiornamento e opportunità di sviluppo professionale.",
-  },
-  {
-    titolo: "Focus sul cliente",
-    descrizione:
-      "Il nostro approccio pratico e centrato sul cliente ci consente di offrire non solo prodotti superiori, ma anche un supporto e un servizio di eccellenza in ogni fase.",
-  },
-];
 
 const tecnologie = [
   {
@@ -90,16 +62,16 @@ export default function ChiSiamoPage() {
       <Navbar />
       <main className="flex-1">
         {/* Page header */}
-        <div className="bg-gradient-to-br from-primary/5 via-background to-accent/5 py-16 border-b border-border">
+        <div className="py-16" style={{ background: "linear-gradient(to right, #0d6585, #062030)" }}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">Chi siamo</p>
-            <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">
+            <p className="text-sm font-semibold text-white/70 uppercase tracking-wider mb-2">Chi siamo</p>
+            <h1 className="text-4xl sm:text-5xl font-bold text-white mb-4 uppercase">
               La nostra storia
             </h1>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
-              Fondato nel 2020 a Lecce, GIS Centro Fresaggio è cresciuto rapidamente fino a
-              diventare un punto di riferimento nell&apos;industria dentale digitale, guidato
-              dalla passione per l&apos;innovazione, la qualità e l&apos;efficienza.
+            <p className="text-white/75 text-lg mx-auto leading-relaxed text-center">
+              Fondato nel 2020 a Lecce, GIS Centro Fresaggio è cresciuto rapidamente<br />
+              fino a diventare un punto di riferimento nell&apos;industria dentale digitale, guidato dalla passione per<br />
+              l&apos;innovazione, la qualità e l&apos;efficienza.
             </p>
           </div>
         </div>
@@ -107,75 +79,62 @@ export default function ChiSiamoPage() {
         <ChiSiamoSection compact />
 
         {/* Missione */}
-        <section className="py-20 bg-primary">
+        <section className="py-20" style={{ backgroundImage: "url('/sfondo-servizi.png')", backgroundSize: "cover", backgroundPosition: "center" }}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto text-center">
-              <p className="text-sm font-semibold text-primary-foreground/70 uppercase tracking-wider mb-4">
+              <p className="text-sm font-semibold uppercase tracking-wider mb-4" style={{ color: "#004f76" }}>
                 La nostra missione
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-primary-foreground mb-6">
-                Rivoluzionare l&apos;industria dentale attraverso tecnologie avanzate
+              <h2 className="text-3xl sm:text-4xl font-bold mb-6 uppercase" style={{ color: "#004f76" }}>
+                <span style={{ color: "#48c0ec" }}>Rivoluzionare</span>{" "}l&apos;industria dentale attraverso tecnologie avanzate
               </h2>
-              <p className="text-primary-foreground/80 text-lg leading-relaxed mb-4">
-                Ci impegniamo a offrire soluzioni odontotecniche all&apos;avanguardia capaci di coniugare
-                precisione, durata ed eccellenza estetica, per rispondere alle esigenze dei professionisti
-                dentali e dei loro pazienti.
+              <p className="text-base leading-relaxed mb-4 text-center" style={{ color: "#004f76" }}>
+                Ci impegniamo a offrire soluzioni odontotecniche all&apos;avanguardia<br />
+                capaci di coniugare precisione, durata ed eccellenza estetica,<br />
+                per rispondere alle esigenze dei professionisti dentali e dei loro pazienti.
               </p>
-              <p className="text-primary-foreground/70 leading-relaxed">
-                Presso GIS Centro Fresaggio l&apos;eccellenza non è solo un obiettivo, ma uno standard
-                che guida ogni aspetto del nostro lavoro. Crediamo che l&apos;unione tra artigianalità
-                e tecnologia possa dare vita a un futuro in cui i restauri dentali siano sempre più
-                precisi, efficienti e accessibili.
+              <p className="text-base leading-relaxed text-center" style={{ color: "#004f76" }}>
+                Presso GIS Centro Fresaggio l&apos;eccellenza non è solo un obiettivo,<br />
+                ma uno standard che guida ogni aspetto del nostro lavoro.<br />
+                Crediamo che l&apos;unione tra artigianalità e tecnologia possa dare vita<br />
+                a un futuro in cui i restauri dentali siano sempre più precisi, efficienti e accessibili.
               </p>
             </div>
           </div>
         </section>
 
-        {/* Valori */}
-        <section className="py-20 bg-background">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">I nostri valori</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-                Cosa ci guida ogni giorno
-              </h2>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {valori.map(({ titolo, descrizione }) => (
-                <div key={titolo} className="p-6 rounded-2xl border border-border bg-muted/30 space-y-3">
-                  <Badge variant="secondary" className="text-primary border-primary/20 bg-primary/8">
-                    {titolo}
-                  </Badge>
-                  <p className="text-muted-foreground leading-relaxed text-sm">{descrizione}</p>
-                </div>
-              ))}
-            </div>
+        {/* Gallery foto */}
+        <section className="py-20 bg-white overflow-hidden">
+          <div className="flex gap-4 overflow-x-auto px-4 sm:px-8 pb-4 scrollbar-hide snap-x snap-mandatory">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div
+                key={i}
+                className="shrink-0 snap-start w-72 h-56 sm:w-96 sm:h-72 rounded-2xl bg-muted/40 border border-border flex items-center justify-center"
+              >
+                <span className="text-muted-foreground text-sm">Foto {i + 1}</span>
+              </div>
+            ))}
           </div>
         </section>
 
         {/* Tecnologie */}
-        <section className="py-20 bg-muted/40">
+        <section className="py-20" style={{ background: "linear-gradient(to right, #0d6585, #062030)" }}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
-              <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">Tecnologie ed attrezzature</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+              <p className="text-sm font-semibold text-white/70 uppercase tracking-wider mb-2">Tecnologie ed attrezzature</p>
+              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 uppercase">
                 Investiamo nell&apos;innovazione
               </h2>
-              <p className="text-muted-foreground max-w-xl mx-auto leading-relaxed">
+              <p className="text-white/75 max-w-xl mx-auto leading-relaxed">
                 Il nostro impegno per l&apos;innovazione si riflette nell&apos;investimento in macchinari
                 all&apos;avanguardia che garantiscono precisione, efficienza ed eccellenza.
               </p>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {tecnologie.map(({ icon: Icon, nome, descrizione }) => (
-                <div key={nome} className="flex gap-4 p-6 rounded-2xl border border-border bg-background">
-                  <div className="w-11 h-11 rounded-xl bg-primary/8 flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground mb-1">{nome}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{descrizione}</p>
-                  </div>
+                <div key={nome} className="p-6 rounded-2xl border border-white/10 bg-white/10">
+                  <h3 className="font-semibold mb-1" style={{ color: "#48c0ec" }}>{nome}</h3>
+                  <p className="text-sm text-white/70 leading-relaxed">{descrizione}</p>
                 </div>
               ))}
             </div>
@@ -183,12 +142,11 @@ export default function ChiSiamoPage() {
         </section>
 
         {/* Partnership strategiche */}
-        <section className="py-20 bg-background">
+        <section className="py-20 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
-              <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">Partnership strategiche</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-                Costruiamo l&apos;industria dentale del futuro
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4 uppercase" style={{ color: "#004f76" }}>
+                Partnership strategiche
               </h2>
               <p className="text-muted-foreground max-w-xl mx-auto leading-relaxed">
                 Oltre alla collaborazione con studi dentistici e laboratori odontotecnici, lavoriamo
@@ -201,7 +159,7 @@ export default function ChiSiamoPage() {
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
                     <Icon className="w-6 h-6 text-primary" />
                   </div>
-                  <h3 className="font-semibold text-foreground text-lg">{titolo}</h3>
+                  <h3 className="font-semibold text-foreground text-lg uppercase">{titolo}</h3>
                   <p className="text-muted-foreground leading-relaxed text-sm">{descrizione}</p>
                 </div>
               ))}

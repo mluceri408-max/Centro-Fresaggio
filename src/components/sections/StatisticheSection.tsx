@@ -33,14 +33,14 @@ const statistiche = [
 
 export default function StatisticheSection() {
   return (
-    <section className="py-20 bg-background">
+    <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-14">
           <p className="text-sm font-bold text-primary uppercase tracking-widest mb-3">
             I nostri numeri
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground uppercase">
+          <h2 className="text-4xl sm:text-5xl font-bold uppercase" style={{ color: "#004f76" }}>
             Crescita continua
           </h2>
         </div>

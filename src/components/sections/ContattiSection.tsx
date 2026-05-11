@@ -55,7 +55,7 @@ export default function ContattiSection({ slim = false }: Props) {
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid sm:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="nome" className="text-xs font-bold uppercase tracking-widest">Nome e cognome</Label>
+          <Label htmlFor="nome" className="text-xs font-bold uppercase tracking-widest" style={{ color: "#004f76" }}>Nome e cognome</Label>
           <Input
             id="nome"
             name="nome"
@@ -65,7 +65,7 @@ export default function ContattiSection({ slim = false }: Props) {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="studio" className="text-xs font-bold uppercase tracking-widest">Studio / Laboratorio</Label>
+          <Label htmlFor="studio" className="text-xs font-bold uppercase tracking-widest" style={{ color: "#004f76" }}>Studio / Laboratorio</Label>
           <Input
             id="studio"
             name="studio"
@@ -76,7 +76,7 @@ export default function ContattiSection({ slim = false }: Props) {
       </div>
       <div className="grid sm:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="telefono" className="text-xs font-bold uppercase tracking-widest">Telefono</Label>
+          <Label htmlFor="telefono" className="text-xs font-bold uppercase tracking-widest" style={{ color: "#004f76" }}>Telefono</Label>
           <Input
             id="telefono"
             name="telefono"
@@ -86,7 +86,7 @@ export default function ContattiSection({ slim = false }: Props) {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="email" className="text-xs font-bold uppercase tracking-widest">Email</Label>
+          <Label htmlFor="email" className="text-xs font-bold uppercase tracking-widest" style={{ color: "#004f76" }}>Email</Label>
           <Input
             id="email"
             name="email"
@@ -98,7 +98,7 @@ export default function ContattiSection({ slim = false }: Props) {
         </div>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="messaggio" className="text-xs font-bold uppercase tracking-widest">Messaggio</Label>
+        <Label htmlFor="messaggio" className="text-xs font-bold uppercase tracking-widest" style={{ color: "#004f76" }}>Messaggio</Label>
         <Textarea
           id="messaggio"
           name="messaggio"
@@ -108,7 +108,11 @@ export default function ContattiSection({ slim = false }: Props) {
           required
         />
       </div>
-      <Button type="submit" className="w-full font-bold tracking-widest uppercase">
+      <Button
+        type="submit"
+        className="w-full font-bold tracking-widest uppercase text-white"
+        style={{ background: "linear-gradient(to bottom right, #ea6830, #c94022)" }}
+      >
         Invia richiesta
       </Button>
       <p className="text-xs text-muted-foreground text-center">
@@ -121,16 +125,16 @@ export default function ContattiSection({ slim = false }: Props) {
   /* ─── Slim variant (home page) ─── */
   if (slim) {
     return (
-      <section id="contatti" className="py-20 bg-background">
+      <section id="contatti" className="py-20" style={{ background: "linear-gradient(135deg, #ffffff 0%, #d8d8d8 100%)" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="text-sm font-bold text-primary uppercase tracking-widest mb-3">
-              Contatti
+            <p className="text-sm font-bold uppercase tracking-widest mb-3" style={{ color: "#00d2ff" }}>
+              Contattaci
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground uppercase mb-4">
+            <h2 className="text-4xl sm:text-5xl font-bold uppercase mb-4" style={{ color: "#004f76" }}>
               Unisciti alla nostra rete
             </h2>
-            <p className="text-muted-foreground leading-relaxed max-w-xl mx-auto">
+            <p className="text-base text-muted-foreground leading-relaxed max-w-xl mx-auto">
               Che tu sia un dentista alla ricerca di restauri affidabili o un laboratorio
               interessato a una collaborazione, GIS Centro Fresaggio è il partner ideale per
               i tuoi obiettivi. Ti risponderemo entro 24 ore lavorative.
@@ -140,7 +144,7 @@ export default function ContattiSection({ slim = false }: Props) {
           <div className="max-w-2xl mx-auto">
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg font-bold uppercase tracking-wide">Invia una richiesta</CardTitle>
+                <CardTitle className="text-lg font-bold uppercase tracking-wide" style={{ color: "#004f76" }}>Invia una richiesta</CardTitle>
                 <CardDescription>
                   Compila il form per ricevere informazioni sui nostri servizi.
                 </CardDescription>
@@ -155,14 +159,14 @@ export default function ContattiSection({ slim = false }: Props) {
 
   /* ─── Full variant (contatti page) ─── */
   return (
-    <section id="contatti" className="py-20 bg-muted/40">
+    <section id="contatti" className="py-20" style={{ background: "linear-gradient(135deg, #ffffff 0%, #d8d8d8 100%)" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <p className="text-sm font-bold text-primary uppercase tracking-widest mb-3">Contatti</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground uppercase mb-4">
+          <p className="text-sm font-bold uppercase tracking-widest mb-3" style={{ color: "#00d2ff" }}>Contattaci</p>
+          <h2 className="text-4xl sm:text-5xl font-bold uppercase mb-4" style={{ color: "#004f76" }}>
             Unisciti alla nostra rete
           </h2>
-          <p className="text-muted-foreground leading-relaxed">
+          <p className="text-base text-muted-foreground leading-relaxed">
             Che tu sia un dentista alla ricerca di restauri affidabili o un laboratorio interessato
             a una collaborazione, GIS Centro Fresaggio è il partner ideale per i tuoi obiettivi.
             Ti risponderemo entro 24 ore lavorative.

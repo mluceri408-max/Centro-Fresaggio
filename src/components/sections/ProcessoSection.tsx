@@ -33,12 +33,12 @@ const passi = [
 
 export default function ProcessoSection() {
   return (
-    <section id="processo" className="py-20 bg-muted/30">
+    <section id="processo" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground uppercase mb-4 leading-tight">
+          <h2 className="text-4xl sm:text-5xl font-bold uppercase mb-4 leading-tight" style={{ color: "#004f76" }}>
             Un{" "}
-            <span className="text-primary">workflow</span>
+            <span style={{ color: "#00d2ff" }}>workflow</span>
             {" "}digitale,
             <br />trasparente e affidabile
           </h2>
