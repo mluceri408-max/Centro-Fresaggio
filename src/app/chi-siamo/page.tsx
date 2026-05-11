@@ -106,12 +106,25 @@ export default function ChiSiamoPage() {
         {/* Gallery foto */}
         <section className="py-20 bg-white overflow-hidden">
           <div className="flex gap-4 overflow-x-auto px-4 sm:px-8 pb-4 scrollbar-hide snap-x snap-mandatory">
-            {Array.from({ length: 6 }).map((_, i) => (
+            {[
+              { src: "/gallery/gallery-1.jpg", alt: "GIS Centro Fresaggio — laboratorio" },
+              { src: "/gallery/gallery-2.jpg", alt: "GIS Centro Fresaggio — fresatura CAD/CAM", objectPosition: "center 70%" },
+              { src: "/gallery/gallery-3.jpg", alt: "GIS Centro Fresaggio — attrezzature" },
+              { src: "/gallery/gallery-4.jpg", alt: "GIS Centro Fresaggio — restauri dentali", objectPosition: "center 30%" },
+              { src: "/gallery/gallery-5.jpg", alt: "GIS Centro Fresaggio — produzione" },
+              { src: "/gallery/gallery-6.avif", alt: "GIS Centro Fresaggio — tecnologia digitale" },
+            ].map(({ src, alt, objectPosition }) => (
               <div
-                key={i}
-                className="shrink-0 snap-start w-72 h-56 sm:w-96 sm:h-72 rounded-2xl bg-muted/40 border border-border flex items-center justify-center"
+                key={src}
+                className="shrink-0 snap-start w-72 h-56 sm:w-96 sm:h-72 rounded-2xl overflow-hidden"
               >
-                <span className="text-muted-foreground text-sm">Foto {i + 1}</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={src}
+                  alt={alt}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  style={objectPosition ? { objectPosition } : undefined}
+                />
               </div>
             ))}
           </div>
@@ -126,8 +139,8 @@ export default function ChiSiamoPage() {
                 Investiamo nell&apos;innovazione
               </h2>
               <p className="text-white/75 max-w-xl mx-auto leading-relaxed">
-                Il nostro impegno per l&apos;innovazione si riflette nell&apos;investimento in macchinari
-                all&apos;avanguardia che garantiscono precisione, efficienza ed eccellenza.
+                Il nostro impegno per l&apos;innovazione si riflette nell&apos;investimento in<br />
+                macchinari all&apos;avanguardia che garantiscono precisione, efficienza ed eccellenza.
               </p>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

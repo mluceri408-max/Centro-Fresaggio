@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { ArrowRight, Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function CtaBannerSection() {
   return (
@@ -16,17 +16,6 @@ export default function CtaBannerSection() {
           <Link href="/contatti" className={buttonVariants({ size: "lg", variant: "secondary", className: "gap-2" })}>
             Contattaci <ArrowRight className="w-4 h-4" />
           </Link>
-          <a
-            href="tel:+390832156390"
-            className={buttonVariants({
-              size: "lg",
-              variant: "outline",
-              className: "gap-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 bg-transparent",
-            })}
-          >
-            <Phone className="w-4 h-4" />
-            0832 15 63 902
-          </a>
         </div>
       </div>
     </section>

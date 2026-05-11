@@ -14,20 +14,6 @@ export default function ContattiPage() {
     <>
       <Navbar />
       <main className="flex-1">
-        {/* Page header */}
-        <div className="bg-gradient-to-br from-primary/5 via-background to-accent/5 py-16 border-b border-border">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">Contatti</p>
-            <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">
-              Siamo qui per te
-            </h1>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
-              Contattaci per un preventivo senza impegno, per una consulenza tecnica
-              o per avviare una collaborazione continuativa con il tuo studio.
-            </p>
-          </div>
-        </div>
-
         <ContattiSection />
       </main>
       <Footer />

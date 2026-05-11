@@ -9,11 +9,19 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Phone, Mail, MapPin, Clock, CheckCircle2 } from "lucide-react";
 
 const contatti = [
-  { icon: Phone, label: "Telefono", value: "0832 15 63 902", href: "tel:+390832156390" },
-  { icon: Phone, label: "Mobile", value: "340 409 2617", href: "tel:+393404092617" },
-  { icon: Mail, label: "Email", value: "info@giscentrofresaggio.com", href: "mailto:info@giscentrofresaggio.com" },
-  { icon: MapPin, label: "Indirizzo", value: "Via B. Bonifacio 36, 73100 Lecce (LE)", href: null },
-  { icon: Clock, label: "Orari", value: "Lun–Ven: 8:00–18:00", href: null },
+  { icon: Phone, label: "Telefono", values: [{ text: "0832 1563902", href: "tel:+390832156390" }] },
+  { icon: Phone, label: "Amministrazione", values: [{ text: "340 4092617", href: "tel:+393404092617" }] },
+  { icon: Phone, label: "Reparto CAM", values: [{ text: "333 3924416", href: "tel:+393333924416" }] },
+  {
+    icon: Mail,
+    label: "Email",
+    values: [
+      { text: "info@giscentrofresaggio.com", href: "mailto:info@giscentrofresaggio.com" },
+      { text: "amministrazione@giscentrofresaggio.com", href: "mailto:amministrazione@giscentrofresaggio.com" },
+    ],
+  },
+  { icon: MapPin, label: "Indirizzo", values: [{ text: "Via B. Bonifacio 36, 73100 Lecce (LE)", href: null }] },
+  { icon: Clock, label: "Orari", values: [{ text: "Lun–Ven: 8:00–18:00", href: null }] },
 ];
 
 interface Props {
@@ -173,30 +181,8 @@ export default function ContattiSection({ slim = false }: Props) {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-8">
-          {/* Info column */}
-          <div className="space-y-4">
-            {contatti.map(({ icon: Icon, label, value, href }) => (
-              <div key={label} className="flex items-start gap-4 p-4 rounded-xl bg-background border border-border">
-                <div className="w-10 h-10 rounded-lg bg-primary/8 flex items-center justify-center shrink-0">
-                  <Icon className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{label}</div>
-                  {href ? (
-                    <a href={href} className="text-sm font-medium text-foreground hover:text-primary transition-colors">
-                      {value}
-                    </a>
-                  ) : (
-                    <div className="text-sm font-medium text-foreground">{value}</div>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Form */}
-          <Card className="lg:col-span-2">
+        <div className="max-w-3xl mx-auto">
+          <Card>
             <CardHeader>
               <CardTitle>Invia una richiesta</CardTitle>
               <CardDescription>

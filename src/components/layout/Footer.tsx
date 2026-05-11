@@ -4,8 +4,8 @@ import { Separator } from "@/components/ui/separator";
 
 const links = {
   azienda: [
-    { href: "/chi-siamo", label: "Chi Siamo" },
-    { href: "/servizi", label: "Servizi" },
+    { href: "/chi-siamo", label: "Chi siamo" },
+    { href: "/servizi", label: "I nostri servizi" },
     { href: "/contatti", label: "Contatti" },
   ],
   servizi: [
@@ -61,20 +61,22 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold text-sm uppercase tracking-wider text-primary-foreground/50 mb-4">Contatti</h3>
             <ul className="space-y-3">
-              <li className="flex items-start gap-2 text-sm text-primary-foreground/70">
-                <MapPin className="w-4 h-4 mt-0.5 shrink-0" />
-                <span>Via B. Bonifacio 36, 73100 Lecce (LE)</span>
-              </li>
               <li>
                 <a href="tel:+390832156390" className="flex items-center gap-2 text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors">
                   <Phone className="w-4 h-4 shrink-0" />
-                  0832 15 63 902
+                  0832 1563902
                 </a>
               </li>
               <li>
                 <a href="tel:+393404092617" className="flex items-center gap-2 text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors">
                   <Phone className="w-4 h-4 shrink-0" />
-                  340 409 2617
+                  340 4092617
+                </a>
+              </li>
+              <li>
+                <a href="tel:+393333924416" className="flex items-center gap-2 text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors">
+                  <Phone className="w-4 h-4 shrink-0" />
+                  333 3924416
                 </a>
               </li>
               <li>
@@ -83,9 +85,19 @@ export default function Footer() {
                   info@giscentrofresaggio.com
                 </a>
               </li>
+              <li>
+                <a href="mailto:amministrazione@giscentrofresaggio.com" className="flex items-center gap-2 text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors">
+                  <Mail className="w-4 h-4 shrink-0" />
+                  amministrazione@giscentrofresaggio.com
+                </a>
+              </li>
               <li className="flex items-start gap-2 text-sm text-primary-foreground/70">
                 <Clock className="w-4 h-4 mt-0.5 shrink-0" />
                 <span>Lun–Ven: 8:00–18:00</span>
+              </li>
+              <li className="flex items-start gap-2 text-sm text-primary-foreground/70">
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0" />
+                <span>Via B. Bonifacio 36, 73100 Lecce (LE)</span>
               </li>
             </ul>
           </div>
