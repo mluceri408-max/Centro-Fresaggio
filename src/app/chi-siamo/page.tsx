@@ -68,9 +68,9 @@ export default function ChiSiamoPage() {
             <h1 className="text-4xl sm:text-5xl font-bold text-white mb-4 uppercase">
               La nostra storia
             </h1>
-            <p className="text-white/75 text-lg mx-auto leading-relaxed text-center">
-              Fondato nel 2020 a Lecce, GIS Centro Fresaggio è cresciuto rapidamente<br />
-              fino a diventare un punto di riferimento nell&apos;industria dentale digitale, guidato dalla passione per<br />
+            <p className="text-white/75 text-lg mx-auto leading-relaxed text-center max-w-2xl">
+              Fondato nel 2020 a Lecce, GIS Centro Fresaggio è cresciuto rapidamente
+              fino a diventare un punto di riferimento nell&apos;industria dentale digitale, guidato dalla passione per
               l&apos;innovazione, la qualità e l&apos;efficienza.
             </p>
           </div>
@@ -89,14 +89,14 @@ export default function ChiSiamoPage() {
                 <span style={{ color: "#48c0ec" }}>Rivoluzionare</span>{" "}l&apos;industria dentale attraverso tecnologie avanzate
               </h2>
               <p className="text-base leading-relaxed mb-4 text-center" style={{ color: "#004f76" }}>
-                Ci impegniamo a offrire soluzioni odontotecniche all&apos;avanguardia<br />
-                capaci di coniugare precisione, durata ed eccellenza estetica,<br />
+                Ci impegniamo a offrire soluzioni odontotecniche all&apos;avanguardia
+                capaci di coniugare precisione, durata ed eccellenza estetica,
                 per rispondere alle esigenze dei professionisti dentali e dei loro pazienti.
               </p>
               <p className="text-base leading-relaxed text-center" style={{ color: "#004f76" }}>
-                Presso GIS Centro Fresaggio l&apos;eccellenza non è solo un obiettivo,<br />
-                ma uno standard che guida ogni aspetto del nostro lavoro.<br />
-                Crediamo che l&apos;unione tra artigianalità e tecnologia possa dare vita<br />
+                Presso GIS Centro Fresaggio l&apos;eccellenza non è solo un obiettivo,
+                ma uno standard che guida ogni aspetto del nostro lavoro.
+                Crediamo che l&apos;unione tra artigianalità e tecnologia possa dare vita
                 a un futuro in cui i restauri dentali siano sempre più precisi, efficienti e accessibili.
               </p>
             </div>
@@ -144,7 +144,7 @@ export default function ChiSiamoPage() {
               </p>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {tecnologie.map(({ icon: Icon, nome, descrizione }) => (
+              {tecnologie.map(({ nome, descrizione }) => (
                 <div key={nome} className="p-6 rounded-2xl border border-white/10 bg-white/10">
                   <h3 className="font-semibold mb-1" style={{ color: "#48c0ec" }}>{nome}</h3>
                   <p className="text-sm text-white/70 leading-relaxed">{descrizione}</p>

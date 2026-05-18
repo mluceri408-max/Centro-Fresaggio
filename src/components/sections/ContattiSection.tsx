@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Phone, Mail, MapPin, Clock, CheckCircle2 } from "lucide-react";
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const contatti = [
   { icon: Phone, label: "Telefono", values: [{ text: "0832 1563902", href: "tel:+390832156390" }] },
   { icon: Phone, label: "Amministrazione", values: [{ text: "340 4092617", href: "tel:+393404092617" }] },

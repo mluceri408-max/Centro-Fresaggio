@@ -181,12 +181,12 @@ export default function ServiziSection({ preview = false }: Props) {
         )}
 
         {/* Cards grid */}
-        <div className={`grid gap-5 ${preview ? "lg:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {displayed.map(({ id, immagine, titolo, descrizione }) => (
             <div
               key={id}
               id={id}
-              className="group flex flex-col rounded-3xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 h-[500px] w-[80%] mx-auto"
+              className="group flex flex-col rounded-3xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 h-[500px] w-[80%] sm:w-full mx-auto"
               style={{ background: "linear-gradient(135deg, #0e5778 65%, #031e2e 100%)" }}
             >
               {/* White image container — rounded 3 corners, bottom-left diagonally cut */}

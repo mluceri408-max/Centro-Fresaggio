@@ -132,7 +132,7 @@ export default function ChiSiamoCarousel() {
       </button>
 
       {/* Slide content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-14 sm:px-20 pt-24 pb-14">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-14 lg:px-20 pt-24 pb-14">
 
         {slide.layout === "default" && (
           <div className="grid lg:grid-cols-[3fr_2fr] gap-8 items-stretch">
@@ -181,7 +181,7 @@ export default function ChiSiamoCarousel() {
             </div>
 
             {/* Right: photo */}
-            <div className="hidden lg:block relative rounded-2xl overflow-hidden min-h-[16rem]">
+            <div className="relative rounded-2xl overflow-hidden min-h-[12rem] lg:min-h-[16rem]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/foto-banner1.png"
@@ -223,7 +223,13 @@ export default function ChiSiamoCarousel() {
             </div>
 
             {/* Right: valori */}
-            <div className="hidden lg:flex flex-col justify-center gap-7 pl-4">
+            <div className="flex flex-col justify-start lg:justify-center gap-6 lg:gap-7 pl-0 lg:pl-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/certificazioni.png"
+                alt="ISO 13485:2016 — ISO 9001:2015"
+                className="w-auto max-w-[180px] object-contain mb-2"
+              />
               {slide.valori.map(({ titolo, descrizione, icona }, i) => (
                 <div key={i} className="flex flex-col gap-1.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -290,7 +296,7 @@ export default function ChiSiamoCarousel() {
             </div>
 
             {/* Right: promo image */}
-            <div className="hidden lg:block relative rounded-2xl overflow-hidden min-h-[16rem]" style={{ backgroundColor: "#0d2a4a" }}>
+            <div className="relative rounded-2xl overflow-hidden min-h-[12rem] lg:min-h-[16rem]" style={{ backgroundColor: "#0d2a4a" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/Prova2.jpg"

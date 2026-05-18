@@ -54,7 +54,7 @@ export default function StatisticheSection() {
                 index % 3 !== 2 ? "lg:border-r lg:border-border" : ""
               }`}
             >
-              <div className="text-5xl sm:text-6xl font-bold text-primary mb-2 tabular-nums">
+              <div className="text-4xl sm:text-5xl lg:text-6xl font-bold text-primary mb-2 tabular-nums">
                 {valore}
               </div>
               <div className="text-sm font-bold text-primary uppercase tracking-wider mb-1">

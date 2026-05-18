@@ -1,12 +1,19 @@
 export default function HeroSection() {
   return (
     <section className="relative min-h-[88vh] flex flex-col justify-center items-center overflow-hidden bg-[#000f1f]">
-      {/* Background image */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/hero-bg.png" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover" />
+      {/* Background video */}
+      <video
+        src="/hero-bg.mov"
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
 
       <div className="relative z-10 text-center px-4 sm:px-6 max-w-5xl mx-auto">
-        <h1 className="text-5xl sm:text-7xl lg:text-8xl font-bold text-white uppercase leading-none tracking-tight mb-2">
+        <h1 className="text-4xl sm:text-7xl lg:text-8xl font-bold text-white uppercase leading-none tracking-tight mb-2">
           Innovazione
           <br />
           e digitalizzazione
