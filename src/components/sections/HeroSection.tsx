@@ -1,36 +1,115 @@
+import Link from "next/link";
+import SeamlessVideo from "@/components/ui/SeamlessVideo";
+
+type GalleryItem = { type: "image"; src: string; objectPosition?: string; scale?: number } | { type: "video"; src: string };
+
+const galleryItems: GalleryItem[] = [
+  { type: "image", src: "/gallery-1.jpg" },
+  { type: "video", src: "/gallery-2.mov" },
+  { type: "image", src: "/gallery-3b.jpg" },
+  { type: "image", src: "/gallery-4b.jpg" },
+  { type: "video", src: "/gallery-4.mov" },
+  { type: "image", src: "/gallery-6.jpg", objectPosition: "center 70%" },
+  { type: "image", src: "/foto-banner1.png" },
+  { type: "image", src: "/gallery-8.jpg" },
+  { type: "image", src: "/gallery-9.jpg" },
+  { type: "image", src: "/Prova2.jpg" },
+];
+
 export default function HeroSection() {
   return (
-    <section className="relative min-h-[88vh] flex flex-col justify-center items-center overflow-hidden bg-[#000f1f]">
-      {/* Background video */}
-      <video
-        src="/hero-bg.mov"
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover"
-      />
+    <section
+      className="relative min-h-[88vh] flex flex-col overflow-hidden"
+      style={{ backgroundImage: "url('/hero-bg.png')", backgroundSize: "cover", backgroundPosition: "center" }}
+    >
+      {/* Logo top-left */}
+      <div className="absolute top-6 left-6 z-20">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo-gis-bianco.png" alt="GIS Centro Fresaggio" className="h-[58px] w-auto" />
+      </div>
 
-      <div className="relative z-10 text-center px-4 sm:px-6 max-w-5xl mx-auto">
-        <h1 className="text-4xl sm:text-7xl lg:text-8xl font-bold text-white uppercase leading-none tracking-tight mb-2">
+      {/* MyGIS button top-right */}
+      <div className="absolute top-10 right-6 z-20">
+        <Link
+          href="/login"
+          className="inline-flex items-center bg-white text-[#005077] text-xs font-bold text-sm tracking-widest px-6 py-2.5 rounded-full transition-all duration-300 hover:bg-gradient-to-br hover:from-[#ea6830] hover:to-[#c94022] hover:text-white"
+        >
+          MyGIS
+        </Link>
+      </div>
+
+      {/* Texture wave overlay */}
+      <div className="absolute top-0 left-0 w-full z-[5] pointer-events-none">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/texture-wave.png"
+          alt=""
+          aria-hidden="true"
+          className="w-full h-auto"
+          style={{ mixBlendMode: "screen", opacity: 0.9 }}
+        />
+      </div>
+
+      {/* Gallery scorrevole */}
+      <div className="relative z-10 w-full pt-28 px-4">
+        <div className="flex gap-4 overflow-x-auto scrollbar-hide pb-2">
+          {galleryItems.map((item, i) => (
+            <div
+              key={i}
+              className="shrink-0 h-[175px] aspect-video rounded-2xl overflow-hidden"
+            >
+              {item.type === "video" ? (
+                <SeamlessVideo src={item.src} className="w-full h-full object-cover" />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={item.src}
+                  alt={`Gallery ${i + 1}`}
+                  className="w-full h-full object-cover"
+                  style={{
+                    objectPosition: item.objectPosition ?? "center",
+                    transform: item.scale ? `scale(${item.scale})` : undefined,
+                    transformOrigin: "center",
+                  }}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Banner menu */}
+      <div className="relative z-10 flex-1 flex items-center justify-center w-full px-4">
+        <div className="relative w-1/2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/banner-menu.png"
+            alt="Menu navigazione"
+            className="w-full h-auto"
+          />
+          {/* Link trasparenti sovrapposti ai testi */}
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-[4%]" />
+            <Link href="/contatti" className="flex-1 h-full" aria-label="Contatti" />
+            <Link href="/servizi" className="flex-1 h-full" aria-label="I Nostri Servizi" />
+            <Link href="/chi-siamo" className="flex-1 h-full" aria-label="Chi Siamo" />
+          </div>
+        </div>
+      </div>
+
+      {/* Testi */}
+      <div className="relative z-10 text-center px-4 sm:px-6 mt-auto mb-36 w-fit mx-auto">
+        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold text-white uppercase leading-none tracking-tight mb-2">
           Innovazione
           <br />
           e digitalizzazione
         </h1>
         <p
-          className="text-base sm:text-lg font-semibold uppercase tracking-widest mb-4"
+          className="w-full text-sm sm:text-base font-semibold uppercase tracking-widest"
           style={{ color: "#00d2ff" }}
         >
           Il tuo partner d&apos;eccellenza per strutture dentali
         </p>
-        {/* Slogan */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/slogan.png"
-          alt="Slogan GIS Centro Fresaggio"
-          className="mx-auto mt-10 w-auto max-w-[220px] sm:max-w-[260px]"
-        />
       </div>
     </section>
   );

@@ -299,8 +299,8 @@ export default function ChiSiamoCarousel() {
             <div className="relative rounded-2xl overflow-hidden min-h-[12rem] lg:min-h-[16rem]" style={{ backgroundColor: "#0d2a4a" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/Prova2.jpg"
-                alt="Zirconia — Sconto del 50%"
+                src="/promo-offerte.png"
+                alt="Offerte esclusive per professionisti"
                 className="absolute inset-0 w-full h-full object-contain"
               />
             </div>

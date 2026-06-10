@@ -17,14 +17,14 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-border shadow-sm">
+    <header className="sticky top-0 z-50 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
 
           {/* Left: logo */}
           <Link href="/" className="flex items-center shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="GIS Centro Fresaggio" className="h-12 w-auto" />
+            <img src="/logo-white.png" alt="GIS Centro Fresaggio" className="h-12 w-auto" />
           </Link>
 
           {/* Center: desktop nav */}
@@ -36,8 +36,8 @@ export default function Navbar() {
                 className={cn(
                   "px-4 py-2 rounded-md text-xs font-bold tracking-wider transition-colors",
                   pathname === link.href
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "text-white"
+                    : "text-white/70 hover:text-white"
                 )}
               >
                 {link.label}
@@ -45,16 +45,16 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Right: STORE + mobile toggle */}
+          {/* Right: MyGIS + mobile toggle */}
           <div className="flex items-center gap-3">
             <Link
               href="/login"
-              className="hidden sm:inline-flex items-center bg-foreground text-background text-xs font-bold tracking-widest uppercase px-6 py-2.5 rounded-full transition-all duration-300 hover:bg-gradient-to-br hover:from-[#ea6830] hover:to-[#c94022] hover:text-white"
+              className="hidden sm:inline-flex items-center bg-white text-[#000f1f] text-xs font-bold text-sm tracking-widest px-6 py-2.5 rounded-full transition-all duration-300 hover:bg-gradient-to-br hover:from-[#ea6830] hover:to-[#c94022] hover:text-white"
             >
-              STORE
+              MyGIS
             </Link>
             <button
-              className="md:hidden p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+              className="md:hidden p-2 rounded-md text-white/70 hover:text-white transition-colors"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Menu"
             >
@@ -65,7 +65,7 @@ export default function Navbar() {
 
         {/* Mobile menu */}
         {menuOpen && (
-          <div className="md:hidden border-t border-border py-3 space-y-1">
+          <div className="md:hidden bg-[#000f1f] border-t border-white/10 py-3 space-y-1">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -74,8 +74,8 @@ export default function Navbar() {
                 className={cn(
                   "block px-4 py-2 rounded-md text-sm font-bold tracking-wider uppercase transition-colors",
                   pathname === link.href
-                    ? "text-primary bg-primary/8"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                    ? "text-white bg-white/10"
+                    : "text-white/70 hover:text-white hover:bg-white/10"
                 )}
               >
                 {link.label}
@@ -85,9 +85,9 @@ export default function Navbar() {
               <Link
                 href="/login"
                 onClick={() => setMenuOpen(false)}
-                className="block w-full text-center bg-foreground text-background text-xs font-bold tracking-widest uppercase px-6 py-2.5 rounded-full transition-all duration-300 hover:bg-gradient-to-br hover:from-[#ea6830] hover:to-[#c94022] hover:text-white"
+                className="block w-full text-center bg-white text-[#000f1f] text-xs font-bold text-sm tracking-widest px-6 py-2.5 rounded-full transition-all duration-300 hover:bg-gradient-to-br hover:from-[#ea6830] hover:to-[#c94022] hover:text-white"
               >
-                STORE
+                MyGIS
               </Link>
             </div>
           </div>

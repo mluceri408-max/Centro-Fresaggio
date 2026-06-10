@@ -1,4 +1,3 @@
-import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/sections/HeroSection";
 import ChiSiamoCarousel from "@/components/sections/ChiSiamoCarousel";
@@ -10,7 +9,6 @@ import ContattiSection from "@/components/sections/ContattiSection";
 export default function Home() {
   return (
     <>
-      <Navbar />
       <main className="flex-1">
         <HeroSection />
         <ChiSiamoCarousel />
