@@ -6,14 +6,14 @@ type GalleryItem = { type: "image"; src: string; objectPosition?: string; scale?
 const galleryItems: GalleryItem[] = [
   { type: "image", src: "/gallery-1.jpg" },
   { type: "video", src: "/gallery-2.mov" },
-  { type: "image", src: "/gallery-3b.jpg" },
+  { type: "video", src: "/gallery-5.mov" },
   { type: "image", src: "/gallery-4b.jpg" },
-  { type: "video", src: "/gallery-4.mov" },
+  { type: "video", src: "/gallery-5b.mov" },
   { type: "image", src: "/gallery-6.jpg", objectPosition: "center 70%" },
-  { type: "image", src: "/foto-banner1.png" },
+  { type: "image", src: "/gallery-7.jpg" },
   { type: "image", src: "/gallery-8.jpg" },
   { type: "image", src: "/gallery-9.jpg" },
-  { type: "image", src: "/Prova2.jpg" },
+  { type: "image", src: "/foto-banner1.png" },
 ];
 
 export default function HeroSection() {
@@ -97,6 +97,14 @@ export default function HeroSection() {
         </div>
       </div>
 
+      {/* Loghi ISO — sinistra assoluta */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/iso-loghi.png"
+        alt="Certificazioni ISO"
+        className="absolute left-6 bottom-36 z-10 h-24 sm:h-28 w-auto"
+      />
+
       {/* Testi */}
       <div className="relative z-10 text-center px-4 sm:px-6 mt-auto mb-36 w-fit mx-auto">
         <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold text-white uppercase leading-none tracking-tight mb-2">
@@ -105,7 +113,7 @@ export default function HeroSection() {
           e digitalizzazione
         </h1>
         <p
-          className="w-full text-sm sm:text-base font-semibold uppercase tracking-widest"
+          className="w-full text-base sm:text-lg font-semibold uppercase tracking-[0.22em] text-center"
           style={{ color: "#00d2ff" }}
         >
           Il tuo partner d&apos;eccellenza per strutture dentali
