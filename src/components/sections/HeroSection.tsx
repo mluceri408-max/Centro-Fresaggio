@@ -56,7 +56,7 @@ export default function HeroSection() {
           {galleryItems.map((item, i) => (
             <div
               key={i}
-              className="shrink-0 h-[175px] aspect-video rounded-2xl overflow-hidden"
+              className="shrink-0 h-[120px] sm:h-[175px] aspect-video rounded-2xl overflow-hidden"
             >
               {item.type === "video" ? (
                 <SeamlessVideo src={item.src} className="w-full h-full object-cover" />
@@ -80,7 +80,7 @@ export default function HeroSection() {
 
       {/* Banner menu */}
       <div className="relative z-10 flex-1 flex items-center justify-center w-full px-4">
-        <div className="relative w-1/2">
+        <div className="relative w-4/5 sm:w-1/2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/banner-menu.png"
@@ -102,12 +102,12 @@ export default function HeroSection() {
       <img
         src="/iso-loghi.png"
         alt="Certificazioni ISO"
-        className="absolute left-6 bottom-36 z-10 h-24 sm:h-28 w-auto"
+        className="absolute left-4 bottom-20 sm:bottom-36 z-10 h-16 sm:h-24 lg:h-28 w-auto"
       />
 
       {/* Testi */}
-      <div className="relative z-10 text-center px-4 sm:px-6 mt-auto mb-36 w-fit mx-auto">
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold text-white uppercase leading-none tracking-tight mb-2">
+      <div className="relative z-10 text-center px-4 sm:px-6 mt-auto mb-20 sm:mb-36 w-fit mx-auto">
+        <h1 className="text-3xl sm:text-6xl lg:text-7xl font-bold text-white uppercase leading-none tracking-tight mb-2">
           Innovazione
           <br />
           e digitalizzazione

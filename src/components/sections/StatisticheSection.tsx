@@ -33,10 +33,10 @@ const statistiche = [
 
 export default function StatisticheSection() {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-12 sm:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-14">
+        <div className="text-center mb-8 sm:mb-14">
           <p className="text-sm font-bold text-primary uppercase tracking-widest mb-3">
             I nostri numeri
           </p>
@@ -46,7 +46,7 @@ export default function StatisticheSection() {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-y-12 gap-x-6">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-y-8 sm:gap-y-12 gap-x-4 sm:gap-x-6">
           {statistiche.map(({ valore, label, descrizione }, index) => (
             <div
               key={label}
@@ -54,7 +54,7 @@ export default function StatisticheSection() {
                 index % 3 !== 2 ? "lg:border-r lg:border-border" : ""
               }`}
             >
-              <div className="text-4xl sm:text-5xl lg:text-6xl font-bold text-primary mb-2 tabular-nums">
+              <div className="text-3xl sm:text-5xl lg:text-6xl font-bold text-primary mb-2 tabular-nums">
                 {valore}
               </div>
               <div className="text-sm font-bold text-primary uppercase tracking-wider mb-1">

@@ -17,9 +17,9 @@ interface Props {
 
 export default function ChiSiamoSection({ compact = false }: Props) {
   return (
-    <section id="chi-siamo" className="py-20 bg-white">
+    <section id="chi-siamo" className="py-12 sm:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Visual — valori dalla seconda inserzione */}
           <div className="order-1 lg:order-2 flex flex-col justify-center gap-8">
             {[

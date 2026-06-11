@@ -22,7 +22,7 @@ export default function Footer() {
   return (
     <footer className="bg-foreground text-primary-foreground">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_2.5fr] gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_2.5fr] gap-8 lg:gap-16">
           {/* Brand */}
           <div>
             <div className="mb-4">

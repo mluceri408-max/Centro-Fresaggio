@@ -181,16 +181,16 @@ export default function ServiziSection({ preview = false }: Props) {
         )}
 
         {/* Cards grid */}
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {displayed.map(({ id, immagine, titolo, descrizione }) => (
             <div
               key={id}
               id={id}
-              className="group flex flex-col rounded-3xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 h-[500px] w-[80%] sm:w-full mx-auto"
+              className="group flex flex-col rounded-2xl sm:rounded-3xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 h-[260px] sm:h-[400px] lg:h-[500px] w-full mx-auto"
               style={{ background: "linear-gradient(135deg, #0e5778 65%, #031e2e 100%)" }}
             >
               {/* White image container — rounded 3 corners, bottom-left diagonally cut */}
-              <div className="relative m-3 rounded-tl-2xl rounded-tr-2xl rounded-br-2xl bg-white flex-1 min-h-0">
+              <div className="relative m-2 sm:m-3 rounded-tl-xl rounded-tr-xl rounded-br-xl sm:rounded-tl-2xl sm:rounded-tr-2xl sm:rounded-br-2xl bg-white flex-1 min-h-0">
                 {/* Inner wrapper clips the hover scale without touching the triangle */}
                 <div className="absolute inset-0 overflow-hidden rounded-tl-2xl rounded-tr-2xl rounded-br-2xl flex items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -212,14 +212,14 @@ export default function ServiziSection({ preview = false }: Props) {
               </div>
 
               {/* Title + optional content */}
-              <div className="flex flex-col shrink-0 h-[140px] px-5 text-center items-center justify-center">
-                <h3 className="text-base font-bold text-white uppercase tracking-wide leading-snug">
+              <div className="flex flex-col shrink-0 h-[80px] sm:h-[120px] lg:h-[140px] px-2 sm:px-5 text-center items-center justify-center">
+                <h3 className="text-[10px] sm:text-sm lg:text-base font-bold text-white uppercase tracking-wide leading-snug">
                   {titolo}
                 </h3>
 
                 {!preview && (
                   <>
-                    <p className="text-white/60 text-[10px] mt-1.5 leading-snug w-full">
+                    <p className="hidden sm:block text-white/60 text-[10px] mt-1.5 leading-snug w-full">
                       {descrizione}
                     </p>
                     <div className="mt-2 pt-2 border-t border-white/20 w-full text-center">

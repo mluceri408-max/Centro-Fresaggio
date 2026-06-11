@@ -48,21 +48,21 @@ export default function ProcessoSection() {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 relative">
           {/* Connecting line (desktop) */}
           <div className="hidden lg:block absolute top-8 left-[12.5%] right-[12.5%] h-px bg-border" />
 
           {passi.map(({ numero, icon: Icon, titolo, descrizione }) => (
             <div key={numero} className="relative flex flex-col items-center text-center space-y-4">
-              <div className="relative z-10 w-16 h-16 rounded-2xl bg-primary flex items-center justify-center shadow-sm">
-                <Icon className="w-7 h-7 text-primary-foreground" />
+              <div className="relative z-10 w-12 h-12 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-primary flex items-center justify-center shadow-sm">
+                <Icon className="w-5 h-5 sm:w-7 sm:h-7 text-primary-foreground" />
               </div>
               <div className="absolute top-0 right-4 text-5xl font-black text-primary/6 leading-none select-none">
                 {numero}
               </div>
               <div>
-                <h3 className="font-bold text-foreground uppercase tracking-wide mb-2">{titolo}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{descrizione}</p>
+                <h3 className="text-xs sm:text-base font-bold text-foreground uppercase tracking-wide mb-1 sm:mb-2">{titolo}</h3>
+                <p className="hidden sm:block text-sm text-muted-foreground leading-relaxed">{descrizione}</p>
               </div>
             </div>
           ))}
