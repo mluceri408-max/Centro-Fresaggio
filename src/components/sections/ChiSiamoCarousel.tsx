@@ -93,7 +93,7 @@ export default function ChiSiamoCarousel() {
   const slide = slides[current];
 
   return (
-    <section id="chi-siamo-carousel" className="relative -mt-20 z-10 flex items-center overflow-hidden bg-transparent">
+    <section id="chi-siamo-carousel" className="relative sm:-mt-20 z-10 flex items-center overflow-hidden bg-transparent">
 
       {/* Background image */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -132,13 +132,13 @@ export default function ChiSiamoCarousel() {
       </button>
 
       {/* Slide content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-14 lg:px-20 pt-24 pb-14">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-14 lg:px-20 pt-10 sm:pt-24 pb-8 sm:pb-14">
 
         {slide.layout === "default" && (
-          <div className="grid lg:grid-cols-[3fr_2fr] gap-8 items-stretch">
+          <div className="grid grid-cols-[3fr_2fr] gap-3 sm:gap-8 items-stretch">
 
             {/* Left: content box con pellicola trasparente */}
-            <div className="relative rounded-2xl overflow-hidden p-8 lg:p-10 flex flex-col gap-6">
+            <div className="relative rounded-xl sm:rounded-2xl overflow-hidden p-3 sm:p-8 lg:p-10 flex flex-col gap-2 sm:gap-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/Pellicola%20trasparente.png"
@@ -147,13 +147,13 @@ export default function ChiSiamoCarousel() {
                 className="absolute inset-0 w-full h-full object-cover"
                 style={{ opacity: 0.32 }}
               />
-              <div className="relative z-10 space-y-5">
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight uppercase">
+              <div className="relative z-10 space-y-1.5 sm:space-y-5">
+                <h2 className="text-sm sm:text-3xl lg:text-4xl font-bold text-white leading-tight uppercase">
                   {slide.titolo}
                 </h2>
-                <div className="space-y-3">
+                <div className="space-y-1.5 sm:space-y-3">
                   {slide.paragrafi.map((p, i) => (
-                    <p key={i} className="text-white/80 text-sm leading-relaxed">{p}</p>
+                    <p key={i} className="text-white/80 text-[9px] sm:text-sm leading-relaxed">{p}</p>
                   ))}
                 </div>
               </div>
@@ -173,7 +173,7 @@ export default function ChiSiamoCarousel() {
                 <button
                   onMouseEnter={() => setHoveredCatalog(true)}
                   onMouseLeave={() => setHoveredCatalog(false)}
-                  className="text-white/90 transition-colors duration-300 text-xs font-bold tracking-widest uppercase px-6 py-2.5 rounded-full bg-transparent"
+                  className="text-white/90 transition-colors duration-300 text-[8px] sm:text-xs font-bold tracking-widest uppercase px-3 sm:px-6 py-1.5 sm:py-2.5 rounded-full bg-transparent"
                 >
                   Scarica il nostro catalogo
                 </button>
@@ -181,7 +181,7 @@ export default function ChiSiamoCarousel() {
             </div>
 
             {/* Right: photo */}
-            <div className="relative rounded-2xl overflow-hidden min-h-[12rem] lg:min-h-[16rem]">
+            <div className="relative rounded-xl sm:rounded-2xl overflow-hidden min-h-[8rem] sm:min-h-[12rem] lg:min-h-[16rem]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/foto-banner1.png"
@@ -194,10 +194,10 @@ export default function ChiSiamoCarousel() {
         )}
 
         {slide.layout === "checklist" && (
-          <div className="grid lg:grid-cols-[3fr_2fr] gap-8 items-stretch">
+          <div className="grid grid-cols-[3fr_2fr] gap-3 sm:gap-8 items-stretch">
 
             {/* Left: content box con pellicola trasparente */}
-            <div className="relative rounded-2xl overflow-hidden p-8 lg:p-10 flex flex-col gap-5">
+            <div className="relative rounded-xl sm:rounded-2xl overflow-hidden p-3 sm:p-8 lg:p-10 flex flex-col gap-2 sm:gap-5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/Pellicola%20trasparente.png"
@@ -206,16 +206,16 @@ export default function ChiSiamoCarousel() {
                 className="absolute inset-0 w-full h-full object-cover"
                 style={{ opacity: 0.32 }}
               />
-              <div className="relative z-10 space-y-4">
-                <h2 className="text-2xl sm:text-2xl lg:text-3xl font-bold text-white leading-tight uppercase">
+              <div className="relative z-10 space-y-1.5 sm:space-y-4">
+                <h2 className="text-sm sm:text-2xl lg:text-3xl font-bold text-white leading-tight uppercase">
                   Il partner tecnologico per<br />il tuo studio dentistico
                 </h2>
-                <p className="text-white/80 text-sm leading-relaxed">{slide.paragrafo}</p>
-                <ul className="space-y-2 pt-1">
+                <p className="text-white/80 text-[9px] sm:text-sm leading-relaxed">{slide.paragrafo}</p>
+                <ul className="space-y-1 sm:space-y-2 pt-0.5 sm:pt-1">
                   {slide.punti.map((punto, i) => (
-                    <li key={i} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#00d2ff" }} />
-                      <span className="text-white/85 text-sm leading-snug">{punto}</span>
+                    <li key={i} className="flex items-start gap-1.5 sm:gap-2">
+                      <CheckCircle2 className="w-2.5 h-2.5 sm:w-4 sm:h-4 mt-0.5 shrink-0" style={{ color: "#00d2ff" }} />
+                      <span className="text-white/85 text-[9px] sm:text-sm leading-snug">{punto}</span>
                     </li>
                   ))}
                 </ul>
@@ -223,21 +223,21 @@ export default function ChiSiamoCarousel() {
             </div>
 
             {/* Right: valori */}
-            <div className="flex flex-col justify-start lg:justify-center gap-6 lg:gap-7 pl-0 lg:pl-4">
+            <div className="flex flex-col justify-start lg:justify-center gap-3 sm:gap-6 lg:gap-7 pl-0 lg:pl-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/certificazioni.png"
                 alt="ISO 13485:2016 — ISO 9001:2015"
-                className="w-auto max-w-[180px] object-contain mb-2"
+                className="w-auto max-w-[80px] sm:max-w-[180px] object-contain mb-1 sm:mb-2"
               />
               {slide.valori.map(({ titolo, descrizione, icona }, i) => (
-                <div key={i} className="flex flex-col gap-1.5">
+                <div key={i} className="flex flex-col gap-0.5 sm:gap-1.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={icona} alt={titolo} className="w-8 h-8 mb-1 object-contain" />
-                  <span className="text-base font-bold uppercase tracking-wide" style={{ color: "#00d2ff" }}>
+                  <img src={icona} alt={titolo} className="w-4 h-4 sm:w-8 sm:h-8 mb-0.5 sm:mb-1 object-contain" />
+                  <span className="text-[9px] sm:text-base font-bold uppercase tracking-wide" style={{ color: "#00d2ff" }}>
                     {titolo}
                   </span>
-                  <span className="text-white/75 text-sm leading-snug">{descrizione}</span>
+                  <span className="hidden sm:block text-white/75 text-sm leading-snug">{descrizione}</span>
                 </div>
               ))}
             </div>
@@ -246,10 +246,10 @@ export default function ChiSiamoCarousel() {
         )}
 
         {slide.layout === "promo" && (
-          <div className="grid lg:grid-cols-[3fr_2fr] gap-8 items-stretch">
+          <div className="grid grid-cols-[3fr_2fr] gap-3 sm:gap-8 items-stretch">
 
             {/* Left: content box con pellicola trasparente */}
-            <div className="relative rounded-2xl overflow-hidden p-8 lg:p-10 flex flex-col gap-6">
+            <div className="relative rounded-xl sm:rounded-2xl overflow-hidden p-3 sm:p-8 lg:p-10 flex flex-col gap-2 sm:gap-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/Pellicola%20trasparente.png"
@@ -258,16 +258,16 @@ export default function ChiSiamoCarousel() {
                 className="absolute inset-0 w-full h-full object-cover"
                 style={{ opacity: 0.32 }}
               />
-              <div className="relative z-10 space-y-4">
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight uppercase">
+              <div className="relative z-10 space-y-1.5 sm:space-y-4">
+                <h2 className="text-sm sm:text-3xl lg:text-4xl font-bold text-white leading-tight uppercase">
                   {slide.titolo}
                 </h2>
-                <p className="text-white/80 text-sm leading-relaxed">{slide.descrizione}</p>
-                <ul className="space-y-2 pt-1">
+                <p className="text-white/80 text-[9px] sm:text-sm leading-relaxed">{slide.descrizione}</p>
+                <ul className="space-y-1 sm:space-y-2 pt-0.5 sm:pt-1">
                   {slide.punti.map((punto, i) => (
-                    <li key={i} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#00d2ff" }} />
-                      <span className="text-white/85 text-sm leading-snug">{punto}</span>
+                    <li key={i} className="flex items-start gap-1.5 sm:gap-2">
+                      <CheckCircle2 className="w-2.5 h-2.5 sm:w-4 sm:h-4 mt-0.5 shrink-0" style={{ color: "#00d2ff" }} />
+                      <span className="text-white/85 text-[9px] sm:text-sm leading-snug">{punto}</span>
                     </li>
                   ))}
                 </ul>
@@ -288,7 +288,7 @@ export default function ChiSiamoCarousel() {
                 <button
                   onMouseEnter={() => setHoveredListino(true)}
                   onMouseLeave={() => setHoveredListino(false)}
-                  className="text-white/90 transition-colors duration-300 text-xs font-bold tracking-widest uppercase px-6 py-2.5 rounded-full bg-transparent"
+                  className="text-white/90 transition-colors duration-300 text-[8px] sm:text-xs font-bold tracking-widest uppercase px-3 sm:px-6 py-1.5 sm:py-2.5 rounded-full bg-transparent"
                 >
                   {slide.cta}
                 </button>
@@ -296,7 +296,7 @@ export default function ChiSiamoCarousel() {
             </div>
 
             {/* Right: promo image */}
-            <div className="relative rounded-2xl overflow-hidden min-h-[12rem] lg:min-h-[16rem]" style={{ backgroundColor: "#0d2a4a" }}>
+            <div className="relative rounded-xl sm:rounded-2xl overflow-hidden min-h-[8rem] sm:min-h-[12rem] lg:min-h-[16rem]" style={{ backgroundColor: "#0d2a4a" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/promo-offerte.png"

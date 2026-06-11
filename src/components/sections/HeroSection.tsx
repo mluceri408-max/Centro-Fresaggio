@@ -19,7 +19,7 @@ const galleryItems: GalleryItem[] = [
 export default function HeroSection() {
   return (
     <section
-      className="relative min-h-[88vh] flex flex-col overflow-hidden"
+      className="relative sm:min-h-[88vh] flex flex-col overflow-hidden pb-24 sm:pb-0"
       style={{ backgroundImage: "url('/hero-bg.png')", backgroundSize: "cover", backgroundPosition: "center" }}
     >
       {/* Logo top-left */}
@@ -56,7 +56,7 @@ export default function HeroSection() {
           {galleryItems.map((item, i) => (
             <div
               key={i}
-              className="shrink-0 h-[120px] sm:h-[175px] aspect-video rounded-2xl overflow-hidden"
+              className="shrink-0 h-[90px] sm:h-[175px] aspect-video rounded-xl sm:rounded-2xl overflow-hidden"
             >
               {item.type === "video" ? (
                 <SeamlessVideo src={item.src} className="w-full h-full object-cover" />
@@ -79,7 +79,7 @@ export default function HeroSection() {
       </div>
 
       {/* Banner menu */}
-      <div className="relative z-10 flex-1 flex items-center justify-center w-full px-4">
+      <div className="relative z-10 sm:flex-1 flex items-start sm:items-center justify-center w-full px-4 pt-3 sm:pt-0">
         <div className="relative w-4/5 sm:w-1/2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -97,27 +97,33 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Loghi ISO — sinistra assoluta */}
+      {/* Loghi ISO — sinistra assoluta (solo desktop) */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/iso-loghi.png"
         alt="Certificazioni ISO"
-        className="absolute left-4 bottom-20 sm:bottom-36 z-10 h-16 sm:h-24 lg:h-28 w-auto"
+        className="hidden sm:block absolute left-4 sm:bottom-36 z-10 sm:h-24 lg:h-28 w-auto"
       />
 
       {/* Testi */}
-      <div className="relative z-10 text-center px-4 sm:px-6 mt-auto mb-20 sm:mb-36 w-fit mx-auto">
-        <h1 className="text-3xl sm:text-6xl lg:text-7xl font-bold text-white uppercase leading-none tracking-tight mb-2">
-          Innovazione
-          <br />
-          e digitalizzazione
-        </h1>
-        <p
-          className="w-full text-base sm:text-lg font-semibold uppercase tracking-[0.22em] text-center"
-          style={{ color: "#00d2ff" }}
-        >
-          Il tuo partner d&apos;eccellenza per strutture dentali
-        </p>
+      <div className="relative z-10 mt-3 sm:mt-auto mb-3 sm:mb-36 w-full sm:w-fit sm:mx-auto px-4 sm:px-6">
+        {/* Loghi ISO — assoluto a sinistra solo mobile */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/iso-loghi.png" alt="Certificazioni ISO" className="sm:hidden absolute left-4 h-14 w-auto" />
+        {/* Titolo centrato */}
+        <div className="text-center">
+          <h1 className="text-2xl sm:text-6xl lg:text-7xl font-bold text-white uppercase leading-none tracking-tight mb-1 sm:mb-2">
+            Innovazione
+            <br />
+            e digitalizzazione
+          </h1>
+          <p
+            className="w-full text-[7px] sm:text-lg font-semibold uppercase tracking-[0.1em] sm:tracking-[0.22em] text-center whitespace-nowrap"
+            style={{ color: "#00d2ff" }}
+          >
+            Il tuo partner d&apos;eccellenza per strutture dentali
+          </p>
+        </div>
       </div>
     </section>
   );
